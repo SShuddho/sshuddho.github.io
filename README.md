@@ -16,16 +16,6 @@ assets/fonts/           self-hosted Inter (see below)
 assets/pdfs/            CV, transcripts, certificates, reports
 ```
 
-## Things to fill in
-
-Placeholders are shown on the site as dashed amber boxes starting with **[TODO …]**, and as `<!-- TODO -->` comments in the source. Search for `TODO` to find them all:
-
-- Research interest statement (`research.html`)
-- Master's thesis details (`research.html`)
-- ICTP internship summary and links (`research.html`, plus one line in the Home highlight)
-- November 2026 online seminar details (`research.html`)
-- "Currently" extras (`index.html`)
-
 ### Profile picture
 
 The sidebar contains a placeholder. Add a square image at `assets/img/profile.jpg` and follow the comment in `_includes/sidebar.html` to swap it in.
