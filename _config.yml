@@ -1,0 +1,14 @@
+title: "Safius Sakib Shuddho"
+description: "Personal academic website of Safius Sakib Shuddho, M.Sc. student in Theoretical Physics at the University of Dhaka, working on neutrino physics and physics beyond the Standard Model."
+lang: en
+markdown: kramdown
+
+# For https://sshuddho.github.io/
+baseurl: ""
+url: "https://sshuddho.github.io"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - make-ai-context.sh
