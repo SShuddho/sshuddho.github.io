@@ -48,9 +48,8 @@
   --radius-sm: 8px;
 
   /* Layout */
-  --nav-h: 3.5rem;
-  --sidebar-w: max(20vw, 14rem);
-  --main-pad: 5vw;
+  --nav-h: 4rem;
+  --sidebar-w: 15rem;
   --main-pad: clamp(1.25rem, 4vw, 3.5rem);
   --measure: 52rem;
 
@@ -284,8 +283,8 @@ hr {
 }
 
 .site-navbar>.container-fluid {
-  padding-left: 0;
-  padding-right: var(--main-pad);
+  min-height: var(--nav-h);
+  padding-inline: var(--space-4);
 }
 
 .navbar-brand {
@@ -310,7 +309,7 @@ hr {
 .site-navbar .nav-link {
   position: relative;
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: calc(var(--text-sm)*1.25);
   font-weight: 500;
   color: var(--text-secondary);
   padding: 0.6rem 0.25rem;
@@ -604,9 +603,14 @@ hr {
 
 /* Desktop: fixed sidebar below the navbar */
 @media (min-width: 992px) {
+   :root {
+    --sidebar-w: max(20vw, 14rem);
+    --main-pad: 5vw;
+  }
+
   .site-navbar>.container-fluid {
     padding-left: 0;
-    padding-right: var(--space-5);
+    padding-right: var(--main-pad);
   }
 
   /* Align nav links with the left edge of the main column */
@@ -616,7 +620,7 @@ hr {
   }
 
   .site-navbar .navbar-nav {
-    gap: var(--space-5);
+    gap: calc(var(--space-5)*1.75);
   }
 
   .sidebar {
@@ -1454,6 +1458,77 @@ div.todo {
     transform: rotate(360deg);
   }
 }
+
+/* Web development: open-to-work note and screenshot slots */
+.open-note {
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-4);
+  margin: var(--space-5) 0 0;
+  max-width: 70vw;
+}
+
+.shot {
+    margin: var(--space-4) 0 0;
+    max-width: 70vw;
+    display: flex;
+    gap: 1vw;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Individual image frames */
+.shot-frame {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: zoom-in;
+}
+
+/* Images */
+.shot-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    transform: scale(1);
+    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+
+    transition: transform 180ms ease;
+}
+
+/* Activate zoom */
+.shot-frame.is-zoomed img {
+    transform: scale(2);
+}
+
+/* Cursor indication */
+.shot-frame.is-zoomed {
+    cursor: crosshair;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .shot-frame img {
+        transition: none;
+    }
+}
+
+.shot-placeholder {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3);
+  border: 1px dashed var(--todo-border);
+  border-radius: var(--radius-sm);
+  background: var(--todo-bg);
+  color: var(--todo-text);
+  font-size: var(--text-sm);
+}
+
 
 /* ==========================================================================
    Entrance (gentle, once)

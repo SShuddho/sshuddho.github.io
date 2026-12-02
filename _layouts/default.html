@@ -1,55 +1,59 @@
 <!doctype html>
 <html lang="{{ site.lang | default: 'en' }}">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
 
-    <!-- Apply the saved theme before first paint (falls back to the system theme when nothing is saved) -->
-    <script>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Apply the saved theme before first paint (falls back to the system theme when nothing is saved) -->
+  <script>
     (function () {
       try {
         var saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
-      } catch (e) {}
+      } catch (e) { }
     })();
-    </script>
+  </script>
 
-    <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
-    <title>{% if page.nav == 'home' %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
-    <meta name="description" content="{{ page.description | default: site.description }}" />
+  <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)" />
+  <title>{% if page.nav == 'home' %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}" />
 
-    <!-- Bootstrap CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <!-- Crimson Pro (headings). Inter (body) is self-hosted: see assets/fonts/README.txt -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- Crimson Pro (headings). Inter (body) is self-hosted: see assets/fonts/README.txt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Custom CSS (loaded after Bootstrap so tokens win) -->
-    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}" />
-  </head>
+  <!-- Custom CSS (loaded after Bootstrap so tokens win) -->
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}" />
+</head>
 
-  <body class="page-{{ page.nav | default: 'other' }}">
-    <a class="skip-link" href="#main">Skip to main content</a>
+<body class="page-{{ page.nav | default: 'other' }}">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    {% include navbar.html %}
+  {% include navbar.html %}
 
-    <div class="site-shell">
-      {% include sidebar.html %}
+  <div class="site-shell">
+    {% include sidebar.html %}
 
-      <div class="site-content">
-        <main id="main" class="main" tabindex="-1">
-          {{ content }}
-        </main>
-        {% include footer.html %}
-      </div>
+    <div class="site-content">
+      <main id="main" class="main" tabindex="-1">
+        {{ content }}
+      </main>
+      {% include footer.html %}
     </div>
+  </div>
 
-    <!-- Bootstrap JS bundle only (navbar collapse) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <script>
+  <!-- Bootstrap JS bundle only (navbar collapse) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script>
     (function () {
       var root = document.documentElement;
       var btn = document.getElementById('themeToggle');
@@ -76,7 +80,7 @@
         btn.addEventListener('click', function () {
           var next = isDark() ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
-          try { localStorage.setItem('theme', next); } catch (e) {}
+          try { localStorage.setItem('theme', next); } catch (e) { }
           sync();
         });
       }
@@ -96,6 +100,42 @@
         reopened = [];
       });
     })();
-    </script>
-  </body>
+
+
+    document.querySelectorAll(".shot-frame").forEach(frame => {
+      const img = frame.querySelector("img");
+
+      function updateZoomOrigin(event) {
+        const rect = frame.getBoundingClientRect();
+
+        const x = event.clientX - rect.left - frame.clientLeft;
+        const y = event.clientY - rect.top - frame.clientTop;
+
+        const xPercent = (x / frame.clientWidth) * 100;
+        const yPercent = (y / frame.clientHeight) * 100;
+
+        img.style.setProperty("--zoom-x", `${xPercent}%`);
+        img.style.setProperty("--zoom-y", `${yPercent}%`);
+      }
+
+      frame.addEventListener("pointerenter", event => {
+        if (event.pointerType === "touch") return;
+
+        updateZoomOrigin(event);
+        frame.classList.add("is-zoomed");
+      });
+
+      frame.addEventListener("pointermove", event => {
+        if (!frame.classList.contains("is-zoomed")) return;
+
+        updateZoomOrigin(event);
+      });
+
+      frame.addEventListener("pointerleave", () => {
+        frame.classList.remove("is-zoomed");
+      });
+    });
+  </script>
+</body>
+
 </html>

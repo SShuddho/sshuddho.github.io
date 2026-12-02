@@ -1,0 +1,143 @@
+---
+layout: default
+title: Web Development
+nav: web
+description: "Static websites built by Safius Sakib Shuddho: his personal academic website and an academic website for
+Prof. Klaus Mueller. Open to small static-website projects."
+---
+
+<div class="page">
+
+    <header class="page-header">
+        <h1>Web Development</h1>
+        <p class="lead-in">Building static websites is a side interest of mine. Here are two sites I have built.</p>
+    </header>
+
+    <!-- ================= Projects ================= -->
+    <section class="section" aria-labelledby="sites-title">
+        <h2 id="sites-title">Websites</h2>
+
+        <article class="entry">
+            <div class="entry-head">
+                <h3>This website</h3>
+            </div>
+            <ul class="tag-row mt-2">
+                <li class="tag">Jekyll</li>
+                <li class="tag">Bootstrap 5</li>
+                <li class="tag">HTML/CSS</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">GitHub Pages</li>
+            </ul>
+            <p class="mt-3">A hand-coded personal academic website with light and dark themes, a responsive layout,
+                keyboard-accessible navigation, and print-friendly pages.</p>
+            <details class="disclosure">
+                <summary>What&rsquo;s under the hood</summary>
+                <div class="disclosure-body">
+                    <ul>
+                        <li>One set of design tokens drives both themes; the toggle saves your choice and otherwise
+                            follows the system setting.</li>
+                        <li>Fixed navbar and sidebar on desktop; the sidebar becomes a compact profile block on small
+                            screens.</li>
+                        <li>Respects reduced-motion settings; pages print cleanly with all collapsed sections expanded.
+                        </li>
+                        <li>Very little JavaScript beyond Bootstrap&rsquo;s navbar collapse.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <figure class="shot">
+                <div class="shot-frame">
+                    <img src="{{ '/assets/img/shot-this-site-light.png' | relative_url }}"
+                        alt="Screenshot of the home page (Light) of this website" width="1280" height="720"
+                        loading="lazy">
+                </div>
+
+                <div class="shot-frame">
+                    <img src="{{ '/assets/img/shot-this-site-dark.png' | relative_url }}"
+                        alt="Screenshot of the home page (Dark) of this website" width="1280" height="720"
+                        loading="lazy">
+                </div>
+            </figure>
+            <ul class="doc-links">
+                <li><a class="doc-link" href="https://github.com/sshuddho/sshuddho.github.io" target="_blank"
+                        rel="noopener">GitHub</a></li>
+            </ul>
+        </article>
+
+        <article class="entry">
+            <div class="entry-head">
+                <h3>Prof. Klaus Mueller&rsquo;s website</h3>
+            </div>
+            <p class="entry-meta">Professor of Computer Science, Stony Brook University</p>
+            <ul class="tag-row mt-2">
+                <li class="tag">HTML5</li>
+                <li class="tag">CSS3</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">Responsive design</li>
+            </ul>
+            <p class="mt-3">Redesigned a roughly 20-year-old academic website as a modern, responsive static site. Every
+                URL and the original folder structure were kept, so existing links still work. I did all the design,
+                layout, scripting and content preparation.</p>
+            <details class="disclosure">
+                <summary>What&rsquo;s under the hood</summary>
+                <div class="disclosure-body">
+                    <ul>
+                        <li>Plain HTML, CSS and JavaScript, with no frameworks or libraries.</li>
+                        <li>The Research page lists 300+ publications across ten research areas, with an area switcher,
+                            shareable links to each area, and a working back button.</li>
+                        <li>The homepage news and teaching previews are pulled automatically from the News and Teaching
+                            pages, and the footer is shared across pages from one file.</li>
+                        <li>Mobile menu and scroll-reveal animation that respects reduced-motion settings.</li>
+                    </ul>
+                </div>
+            </details>
+            <figure class="shot">
+                <div class="shot-frame">
+                    <img src="{{ '/assets/img/klaus-mueller.png' | relative_url }}"
+                        alt="Screenshot of the Website of Prof. Klaus Muller" loading="lazy">
+                </div>
+                <div class="shot-frame">
+                    <img src="{{ '/assets/img/klaus-mueller-research.png' | relative_url }}"
+                        alt="Screenshot of the Research Section of the Website of Prof. Klaus Muller" loading="lazy">
+                </div>
+            </figure>
+
+            <ul class="doc-links">
+                <li><a class="doc-link" href="https://www3.cs.stonybrook.edu/~mueller/" target="_blank" rel="noopener">Live</a></li>
+                <li><a class="doc-link" href="https://github.com/sshuddho/klaus-mueller" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- ================= Skills (web only) ================= -->
+    <section class="section" aria-labelledby="web-skills-title">
+        <h2 id="web-skills-title">Skills</h2>
+        <dl class="skills">
+            <div class="skills-row">
+                <dt>Front end</dt>
+                <dd class="tag-row"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span
+                        class="tag">Bootstrap 5</span><span class="tag">Responsive design</span><span
+                        class="tag">Accessible markup</span></dd>
+            </div>
+            <div class="skills-row">
+                <dt>Static sites</dt>
+                <dd class="tag-row"><span class="tag">Jekyll</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitHub Pages</span></dd>
+            </div>
+        </dl>
+    </section>
+
+    <!-- ================= Open to work ================= -->
+    <section class="section" aria-labelledby="open-title">
+        <h2 id="open-title">Open to Work</h2>
+        <details class="disclosure">
+            <summary>Need a website?</summary>
+            <div class="disclosure-body">
+                <p>I am open to building small static websites, such as academic homepages, lab or project pages, and
+                    personal sites. If you need one, send me a short note about what you have in mind and we can take it
+                    from there: <a
+                        href="mailto:s.sshuddho@gmail.com?subject=Website%20inquiry">s.sshuddho@gmail.com</a>.</p>
+            </div>
+        </details>
+    </section>
+
+</div>
