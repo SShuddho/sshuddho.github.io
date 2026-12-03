@@ -26,10 +26,11 @@
   --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Type scale */
+  --text-xxs: 0.75rem;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1rem;
-  --text-lg: 1.125rem;
+  --text-lg: 1.25rem;
   --h3: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
   --h2: clamp(1.55rem, 1.35rem + 1vw, 1.95rem);
   --h1: clamp(2.5rem, 2rem + 2.6vw, 3.75rem);
@@ -57,9 +58,9 @@
   --bg: light-dark(#fcfbf9, #0d0d0c);
   --surface: light-dark(#ffffff, #161615);
   --surface-2: light-dark(#f5f4f1, #1e1e1c);
-  --text: light-dark(#111111, #f2f1ed);
-  --text-secondary: light-dark(#44443f, #b8b6ae);
-  --text-muted: light-dark(#66655e, #9b998f);
+  --text: light-dark(#111111, #f8f7f3);
+  --text-secondary: light-dark(#44443f, #e6e3da);
+  --text-muted: light-dark(#41403c, #dbd9c9);
   --border: light-dark(rgba(17, 17, 17, 0.10), rgba(255, 255, 255, 0.10));
   --border-strong: light-dark(rgba(17, 17, 17, 0.18), rgba(255, 255, 255, 0.18));
 
@@ -67,8 +68,9 @@
   --accent-hover: light-dark(#1739a6, #7ba3f2);
   --accent-bg: light-dark(rgba(29, 78, 216, 0.07), rgba(91, 141, 239, 0.12));
   --on-accent: light-dark(#ffffff, #0d0d0c);
+  --hover-background: light-dark(rgb(226, 234, 255), rgb(3, 15, 37));
 
-  /* Placeholders the author still has to fill in */
+  /* Placeholders for development */
   --todo-bg: light-dark(#fff4d6, rgba(245, 184, 48, 0.14));
   --todo-border: light-dark(#d9a21b, #b8892a);
   --todo-text: light-dark(#6b4a00, #f0cf84);
@@ -194,7 +196,7 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
-  margin: var(--space-2) 0 0;
+  margin: 0 0;
   padding: 0;
   list-style: none;
   font-size: var(--text-sm);
@@ -580,7 +582,7 @@ hr {
 }
 
 .main {
-  padding: clamp(1.75rem, 4vw, 3rem) var(--main-pad) var(--space-6);
+  padding: clamp(1rem, 2vw, 2rem) var(--main-pad) var(--space-6);
   min-width: 0;
 }
 
@@ -721,8 +723,8 @@ hr {
 }
 
 .section {
-  margin-top: var(--space-7);
-  padding-top: var(--space-6);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
 
@@ -780,7 +782,7 @@ hr {
    Home
    ========================================================================== */
 .hero h1 {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-5);
 }
 
 .hero-role {
@@ -792,12 +794,12 @@ hr {
 
 .hero-bio {
   font-size: 1.0625rem;
-  max-width: 50vw;
-  margin-bottom: var(--space-4);
+  max-width: 70vw;
+  margin-bottom: var(--space-2);
 }
 
 .hero .tag-row {
-  margin: var(--space-5) 0 var(--space-5);
+  margin: var(--space-1) 0 var(--space-5);
 }
 
 .hero-actions {
@@ -852,7 +854,7 @@ hr {
 .highlights {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-  gap: var(--space-5) var(--space-6);
+  gap: var(--space-7) var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -869,6 +871,16 @@ hr {
   font-size: var(--text-lg);
   margin: 0 0 var(--space-2);
   line-height: 1.25;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.heading-date {
+  margin-left: auto;
+  white-space: nowrap;
 }
 
 .highlight p {
@@ -907,7 +919,7 @@ hr {
 }
 
 /* ==========================================================================
-   Tags / pills (kept from the original design)
+   Tags / pills
    ========================================================================== */
 .tag-row {
   display: flex;
@@ -931,7 +943,7 @@ hr {
   border-radius: 6px;
   padding: 2px 8px;
   color: var(--text-secondary);
-  margin: 0 var(--space-2) var(--space-2) 0;
+  margin: 0 var(--space-2) var(--space-4) 0;
   line-height: 1.5;
 }
 
@@ -939,7 +951,8 @@ hr {
   font-family: var(--font-sans);
   font-style: normal;
   color: var(--text-muted);
-  margin-left: 0.35em;
+  margin-left: 0.1em;
+  font-size: var(--text-xxs);
 }
 
 .tag-accent {
@@ -1003,7 +1016,7 @@ hr {
    Disclosure (<details>)
    ========================================================================== */
 details.disclosure {
-  margin-top: var(--space-3);
+  margin: 0 0 var(--space-3);
 }
 
 details.disclosure>summary {
@@ -1061,17 +1074,22 @@ details.disclosure>summary:hover {
    Entries (research activities, certifications, items)
    ========================================================================== */
 .entry {
-  padding: var(--space-5) 0;
+  padding: var(--space-4) var(--space-3);
   border-bottom: 1px solid var(--border);
 }
 
 .entry:first-of-type {
-  padding-top: 0;
+  padding-top: var(--space-3);
 }
 
 .entry:last-child {
   border-bottom: 0;
-  padding-bottom: 0;
+  padding-bottom: var(--space-3);
+}
+
+.entry:hover {
+  background: var(--hover-background);
+  border-radius: var(--radius-sm);
 }
 
 .entry-head {
@@ -1097,13 +1115,13 @@ details.disclosure>summary:hover {
 }
 
 .entry-meta {
-  margin: var(--space-1) 0 0;
+  margin: 0 0;
   font-size: var(--text-sm);
   color: var(--text-muted);
 }
 
 .entry p {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
 }
 
 .entry-fields {
@@ -1165,7 +1183,7 @@ div.todo {
   display: grid;
   grid-template-columns: 4.5rem 1fr;
   gap: var(--space-4);
-  padding: var(--space-5) 0;
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--border);
 }
 
@@ -1183,6 +1201,7 @@ div.todo {
   font-size: var(--text-lg);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+  padding: var(--space-2) 0;
 }
 
 .pub-list {
@@ -1192,11 +1211,16 @@ div.todo {
 }
 
 .pub-item {
-  padding: 0 0 var(--space-5);
+  padding: var(--space-2) var(--space-2);
 }
 
 .pub-item:last-child {
-  padding-bottom: 0;
+  padding-bottom: var(--space-2);
+}
+
+.pub-item:hover {
+  background: var(--hover-background);
+  border-radius: var(--radius-sm);
 }
 
 .pub-title {
@@ -1244,7 +1268,7 @@ div.todo {
 
 .timeline-item {
   position: relative;
-  padding-bottom: var(--space-6);
+  padding: var(--space-3) var(--space-3);
 }
 
 .timeline-item:last-child {
@@ -1267,6 +1291,11 @@ div.todo {
   background: var(--accent);
 }
 
+.timeline-item:hover {
+  background: var(--hover-background);
+  border-radius: var(--radius-sm);
+}
+
 .timeline-date {
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -1286,7 +1315,7 @@ div.todo {
 }
 
 .timeline-item .tag-row {
-  margin-top: var(--space-2);
+  margin: var(--space-2) 0;
 }
 
 .timeline-item .also {
