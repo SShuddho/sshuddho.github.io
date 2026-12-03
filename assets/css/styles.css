@@ -1296,12 +1296,9 @@ div.todo {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--text-muted);
-  border: 2px solid var(--bg);
-}
-
-.timeline-item.is-current::before {
   background: var(--accent);
+  border: 2px solid var(--bg);
+  margin: var(--space-3) 0;
 }
 
 .timeline-item:hover {
