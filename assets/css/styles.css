@@ -582,7 +582,7 @@ hr {
 }
 
 .main {
-  padding: clamp(1rem, 2vw, 2rem) var(--main-pad) var(--space-6);
+  padding: clamp(1rem, 2vw, 2rem) var(--main-pad) var(--space-3);
   min-width: 0;
 }
 
