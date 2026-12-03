@@ -31,9 +31,10 @@
     return h;
   }
 
-  // Where a section's top should land: below navbar (+ pill bar in bar mode)
   function landingOffset() {
     var h = navHeight() + 12;
+    var mini = document.querySelector(".mini-profile");
+    if (mini && getComputedStyle(mini).display !== "none") h += mini.offsetHeight;
     if (isBar()) h += toc.getBoundingClientRect().height;
     return Math.ceil(h);
   }
