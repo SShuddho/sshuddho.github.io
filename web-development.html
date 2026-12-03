@@ -124,3 +124,15 @@ Prof. Klaus Mueller. Open to small static-website projects."
     </section>
 
 </div>
+
+<script>
+  document.querySelectorAll('.shot-frame img').forEach(function (img) {
+    function setRatio() {
+      if (img.naturalHeight) {
+        img.parentElement.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
+      }
+    }
+    img.addEventListener('load', setRatio); // lazy images load later
+    setRatio();                             // already-loaded (cached) images
+  });
+</script>

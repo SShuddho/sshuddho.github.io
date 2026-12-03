@@ -694,7 +694,7 @@ hr {
   }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
   .avatar {
     width: 50%;
     height: auto;
@@ -735,7 +735,7 @@ hr {
 }
 
 .section>h2 {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-3);
 }
 
 .section>h2+.section-note {
@@ -1090,6 +1090,19 @@ details.disclosure>summary:hover {
 .entry:hover {
   background: var(--hover-background);
   border-radius: var(--radius-sm);
+}
+
+/* No hover highlight on Web Development or Research Activities */
+.page-web .entry,
+#research-activities .entry{
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-web .entry:hover,
+#research-activities .entry:hover {
+  background: transparent;
+  border-radius: 0;
 }
 
 .entry-head {
@@ -1497,7 +1510,7 @@ div.todo {
 }
 
 .shot {
-    margin: var(--space-4) 0 0;
+    margin: var(--space-4) 0 var(--space-3);
     max-width: 70vw;
     display: flex;
     gap: 1vw;
@@ -1751,7 +1764,65 @@ div.todo {
 }
 
 /* ==========================================================================
-   Print (kept inside the main stylesheet)
+   Mobile / tablet overrides
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  /* Same left and right edges for navbar, sidebar and content */
+  .site-navbar > .container-fluid,
+  .sidebar {
+    padding-inline: var(--main-pad);
+  }
+
+  /* Sidebar spacing */
+  .sidebar-inner {
+    gap: var(--space-5);
+  }
+
+  .sidebar-id {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .sidebar-links {
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Full-width text */
+  .page-header .lead-in,
+  .hero-bio,
+  .open-note {
+    max-width: none;
+  }
+
+  /* Tighter highlights */
+  .highlights {
+    gap: var(--space-5);
+  }
+
+  /* Screenshots: full width, one below the other */
+  .shot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    max-width: none;
+  }
+
+  .shot-frame {
+    flex: none;
+  }
+}
+
+/* Desktop: equal-height screenshots without cropping */
+@media (min-width: 992px) {
+  .shot-frame {
+    flex-grow: var(--ratio, 1);
+  }
+}
+
+/* ==========================================================================
+   Print
    ========================================================================== */
 @media print {
 
