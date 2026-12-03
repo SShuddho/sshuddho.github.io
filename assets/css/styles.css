@@ -605,7 +605,7 @@ hr {
 
 /* Desktop: fixed sidebar below the navbar */
 @media (min-width: 992px) {
-   :root {
+  :root {
     --sidebar-w: max(20vw, 14rem);
     --main-pad: 5vw;
   }
@@ -1094,7 +1094,7 @@ details.disclosure>summary:hover {
 
 /* No hover highlight on Web Development or Research Activities */
 .page-web .entry,
-#research-activities .entry{
+#research-activities .entry {
   padding: var(--space-4) 0;
   border-bottom: 1px solid var(--border);
 }
@@ -1510,51 +1510,51 @@ div.todo {
 }
 
 .shot {
-    margin: var(--space-4) 0 var(--space-3);
-    max-width: 70vw;
-    display: flex;
-    gap: 1vw;
-    align-items: center;
-    justify-content: center;
+  margin: var(--space-4) 0 var(--space-3);
+  max-width: 70vw;
+  display: flex;
+  gap: 1vw;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Individual image frames */
 .shot-frame {
-    flex: 1 1 0;
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    cursor: zoom-in;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: zoom-in;
 }
 
 /* Images */
 .shot-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
+  display: block;
+  width: 100%;
+  height: auto;
 
-    transform: scale(1);
-    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+  transform: scale(1);
+  transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
 
-    transition: transform 180ms ease;
+  transition: transform 180ms ease;
 }
 
 /* Activate zoom */
 .shot-frame.is-zoomed img {
-    transform: scale(2);
+  transform: scale(2);
 }
 
 /* Cursor indication */
 .shot-frame.is-zoomed {
-    cursor: crosshair;
+  cursor: crosshair;
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-    .shot-frame img {
-        transition: none;
-    }
+  .shot-frame img {
+    transition: none;
+  }
 }
 
 .shot-placeholder {
@@ -1578,7 +1578,9 @@ div.todo {
    JS reads --toc-mode to know which one is active.
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 .page-toc {
@@ -1592,7 +1594,9 @@ div.todo {
   border-bottom: 1px solid var(--border);
 }
 
-.page-toc-title { display: none; }
+.page-toc-title {
+  display: none;
+}
 
 .page-toc-list {
   position: relative;
@@ -1604,7 +1608,10 @@ div.todo {
   overflow-x: auto;
   scrollbar-width: none;
 }
-.page-toc-list::-webkit-scrollbar { display: none; }
+
+.page-toc-list::-webkit-scrollbar {
+  display: none;
+}
 
 .page-toc-list a {
   display: block;
@@ -1617,8 +1624,11 @@ div.todo {
   border-radius: 999px;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
+
 .page-toc-list a:hover,
-.page-toc-list a:focus-visible { color: var(--accent); }
+.page-toc-list a:focus-visible {
+  color: var(--accent);
+}
 
 .page-toc-list a.is-active {
   background: var(--accent);
@@ -1626,7 +1636,9 @@ div.todo {
   color: var(--on-accent);
 }
 
-.toc-content { min-width: 0; }
+.toc-content {
+  min-width: 0;
+}
 
 @media (min-width: 1280px) {
   .toc-layout {
@@ -1635,7 +1647,11 @@ div.todo {
     gap: var(--space-7);
     align-items: start;
   }
-  .toc-content { grid-column: 1; grid-row: 1; }
+
+  .toc-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
 
   .page-toc {
     --toc-mode: rail;
@@ -1649,6 +1665,7 @@ div.todo {
     max-height: calc(100vh - var(--nav-h) - var(--space-7));
     overflow-y: auto;
   }
+
   .page-toc-title {
     display: block;
     margin: 0 0 var(--space-2);
@@ -1656,7 +1673,13 @@ div.todo {
     font-weight: 600;
     color: var(--text-muted);
   }
-  .page-toc-list { flex-direction: column; gap: 0; overflow: visible; }
+
+  .page-toc-list {
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+  }
+
   .page-toc-list a {
     white-space: normal;
     padding: 0.3rem 0.9rem;
@@ -1664,7 +1687,11 @@ div.todo {
     border-left: 2px solid var(--border);
     border-radius: 0;
   }
-  .page-toc-list a:hover { background: var(--surface-2); }
+
+  .page-toc-list a:hover {
+    background: var(--surface-2);
+  }
+
   .page-toc-list a.is-active {
     background: none;
     color: var(--text);
@@ -1774,8 +1801,9 @@ div.todo {
    Mobile / tablet overrides
    ========================================================================== */
 @media (max-width: 991.98px) {
+
   /* Same left and right edges for navbar, sidebar and content */
-  .site-navbar > .container-fluid,
+  .site-navbar>.container-fluid,
   .sidebar {
     padding-inline: var(--main-pad);
   }
@@ -1826,29 +1854,38 @@ div.todo {
 }
 
 /* Mobile: compact profile bar */
-.mini-profile { display: none; }
+.mini-profile {
+  display: none;
+}
 
 @media screen and (max-width: 991.98px) and (min-height: 500px) {
-  :root { --mini-h: 5rem; } /* change height here; keep at least 4.5rem */
+  :root {
+    --mini-h: 5rem;
+  }
 
-  html { scroll-padding-top: calc(var(--nav-h) + var(--mini-h) + 1.25rem); }
+  /* change height here; keep at least 4.5rem */
+
+  html {
+    scroll-padding-top: calc(var(--nav-h) + var(--mini-h) + 1.25rem);
+  }
 
   .mini-profile {
     position: fixed;
     top: var(--nav-h);
     left: 0;
     right: 0;
-    z-index: 1020; /* below the navbar and its open menu */
+    z-index: 1020;
+    /* below the navbar and its open menu */
     height: var(--mini-h);
     display: grid;
-    grid-template-columns: 20% 1fr;
+    grid-template-columns: 20% 1fr auto;
     grid-template-rows: 1fr 1fr;
     align-items: center;
     justify-items: center;
     column-gap: var(--space-3);
     padding: var(--space-1) var(--main-pad);
     background: var(--bg);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--border-strong);
     visibility: hidden;
     opacity: 0;
     transition: opacity 0.2s ease, visibility 0.2s;
@@ -1864,11 +1901,27 @@ div.todo {
     width: min(100%, calc(var(--mini-h) - 1rem));
     aspect-ratio: 1;
     object-fit: cover;
+    grid-column: 1;
+  }
+
+  .mini-role {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
   }
 
   .mini-icons {
     display: flex;
-    gap: var(--space-5);
+    gap: var(--space-3);
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
   }
 
   .mini-icons a {
@@ -1889,7 +1942,9 @@ div.todo {
     text-decoration: none;
   }
 
-  .page-toc { top: calc(var(--nav-h) + var(--mini-h)); }
+  .page-toc {
+    top: calc(var(--nav-h) + var(--mini-h));
+  }
 }
 
 /* ==========================================================================
