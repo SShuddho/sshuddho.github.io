@@ -8,9 +8,11 @@ Source code for my personal academic website, built with Jekyll and hosted on Gi
 
 ```
 _layouts/default.html   page shell, theme script, print helper
-_includes/navbar.html   fixed top navigation (Home, Research, CV, Background) + theme toggle
-_includes/sidebar.html  fixed profile sidebar (photo, name, details, links)
+_includes/navbar.html   fixed top navigation (Home, Research, CV, Background, Web Development) + theme toggle
+_includes/sidebar.html  fixed profile sidebar on desktop; full block on mobile, with a compact strip that appears once it scrolls away
 _includes/footer.html   footer
+_includes/page-toc.html in-page table of contents (rail on wide screens, sticky bar on small ones)
+assets/js/page-toc.js   scroll-spy and anchor offsets for the table of contents
 assets/css/styles.css   all custom styling
 assets/fonts/           self-hosted Inter (see below)
 assets/pdfs/            CV, transcripts, certificates, reports
@@ -18,7 +20,7 @@ assets/pdfs/            CV, transcripts, certificates, reports
 
 ### Profile picture
 
-The sidebar contains a placeholder. Add a square image at `assets/img/profile.jpg` and follow the comment in `_includes/sidebar.html` to swap it in.
+The photo is `assets/img/image_shuddho.jpg`, used twice in `_includes/sidebar.html` (the desktop sidebar and the mobile strip). To change it, replace that file, or update both `<img>` tags if you rename it. Use a square image.
 
 ### Inter font (self-hosted)
 
@@ -33,6 +35,7 @@ Light and dark colours are defined once in `assets/css/styles.css` with CSS `lig
 - Jekyll (GitHub Pages)
 - HTML5, CSS3
 - Bootstrap 5 (grid, collapse navbar, utilities)
+- A little vanilla JavaScript (theme toggle, table-of-contents scroll-spy, screenshot zoom)
 
 ## Local development
 
