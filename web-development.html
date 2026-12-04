@@ -19,6 +19,51 @@ Prof. Klaus Mueller. Open to small static-website projects."
 
         <article class="entry">
             <div class="entry-head">
+                <h3>Prof. Klaus Mueller&rsquo;s website</h3>
+            </div>
+            <p class="entry-meta">Professor of Computer Science, Stony Brook University</p>
+            <ul class="tag-row mt-2">
+                <li class="tag">HTML5</li>
+                <li class="tag">CSS3</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">Responsive design</li>
+            </ul>
+            <p class="mt-3">Redesigned a roughly 20-year-old academic website as a modern, responsive static site. Every
+                URL and the original folder structure were kept, so existing links still work. I did all the design,
+                layout, scripting and content preparation.</p>
+            <details class="disclosure">
+                <summary>What&rsquo;s under the hood</summary>
+                <div class="disclosure-body">
+                    <ul>
+                        <li>Plain HTML, CSS and JavaScript, with no frameworks or libraries.</li>
+                        <li>The Research page lists 300+ publications across ten research areas, with an area switcher,
+                            shareable links to each area, and a working back button.</li>
+                        <li>The homepage news and teaching previews are pulled automatically from the News and Teaching
+                            pages, and the footer is shared across pages from one file.</li>
+                        <li>Mobile menu and scroll-reveal animation that respects reduced-motion settings.</li>
+                    </ul>
+                </div>
+            </details>
+            <figure class="shot">
+                <div class="shot-frame">
+                    <img src="{{ '/assets/img/klaus-mueller.png' | relative_url }}"
+                        alt="Screenshot of the Website of Prof. Klaus Muller" loading="lazy">
+                </div>
+                <div class="shot-frame">
+                    <img src="{{ '/assets/img/klaus-mueller-research.png' | relative_url }}"
+                        alt="Screenshot of the Research Section of the Website of Prof. Klaus Muller" loading="lazy">
+                </div>
+            </figure>
+
+            <ul class="doc-links">
+                <li><a class="doc-link" href="https://www3.cs.stonybrook.edu/~mueller/" target="_blank"
+                        rel="noopener">Live</a></li>
+                <li><a class="doc-link" href="https://github.com/sshuddho/klaus-mueller" target="_blank"
+                        rel="noopener">GitHub</a></li>
+            </ul>
+        </article>
+        <article class="entry">
+            <div class="entry-head">
                 <h3>This website</h3>
             </div>
             <ul class="tag-row mt-2">
@@ -63,50 +108,6 @@ Prof. Klaus Mueller. Open to small static-website projects."
                         rel="noopener">GitHub</a></li>
             </ul>
         </article>
-
-        <article class="entry">
-            <div class="entry-head">
-                <h3>Prof. Klaus Mueller&rsquo;s website</h3>
-            </div>
-            <p class="entry-meta">Professor of Computer Science, Stony Brook University</p>
-            <ul class="tag-row mt-2">
-                <li class="tag">HTML5</li>
-                <li class="tag">CSS3</li>
-                <li class="tag">JavaScript</li>
-                <li class="tag">Responsive design</li>
-            </ul>
-            <p class="mt-3">Redesigned a roughly 20-year-old academic website as a modern, responsive static site. Every
-                URL and the original folder structure were kept, so existing links still work. I did all the design,
-                layout, scripting and content preparation.</p>
-            <details class="disclosure">
-                <summary>What&rsquo;s under the hood</summary>
-                <div class="disclosure-body">
-                    <ul>
-                        <li>Plain HTML, CSS and JavaScript, with no frameworks or libraries.</li>
-                        <li>The Research page lists 300+ publications across ten research areas, with an area switcher,
-                            shareable links to each area, and a working back button.</li>
-                        <li>The homepage news and teaching previews are pulled automatically from the News and Teaching
-                            pages, and the footer is shared across pages from one file.</li>
-                        <li>Mobile menu and scroll-reveal animation that respects reduced-motion settings.</li>
-                    </ul>
-                </div>
-            </details>
-            <figure class="shot">
-                <div class="shot-frame">
-                    <img src="{{ '/assets/img/klaus-mueller.png' | relative_url }}"
-                        alt="Screenshot of the Website of Prof. Klaus Muller" loading="lazy">
-                </div>
-                <div class="shot-frame">
-                    <img src="{{ '/assets/img/klaus-mueller-research.png' | relative_url }}"
-                        alt="Screenshot of the Research Section of the Website of Prof. Klaus Muller" loading="lazy">
-                </div>
-            </figure>
-
-            <ul class="doc-links">
-                <li><a class="doc-link" href="https://www3.cs.stonybrook.edu/~mueller/" target="_blank" rel="noopener">Live</a></li>
-                <li><a class="doc-link" href="https://github.com/sshuddho/klaus-mueller" target="_blank" rel="noopener">GitHub</a></li>
-            </ul>
-        </article>
     </section>
 
     <!-- ================= Open to work ================= -->
@@ -126,13 +127,13 @@ Prof. Klaus Mueller. Open to small static-website projects."
 </div>
 
 <script>
-  document.querySelectorAll('.shot-frame img').forEach(function (img) {
-    function setRatio() {
-      if (img.naturalHeight) {
-        img.parentElement.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
-      }
-    }
-    img.addEventListener('load', setRatio); // lazy images load later
-    setRatio();                             // already-loaded (cached) images
-  });
+    document.querySelectorAll('.shot-frame img').forEach(function (img) {
+        function setRatio() {
+            if (img.naturalHeight) {
+                img.parentElement.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
+            }
+        }
+        img.addEventListener('load', setRatio); // lazy images load later
+        setRatio();                             // already-loaded (cached) images
+    });
 </script>
