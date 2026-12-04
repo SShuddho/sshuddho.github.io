@@ -1092,6 +1092,10 @@ details.disclosure>summary:hover {
   border-radius: var(--radius-sm);
 }
 
+.entry-website:first-of-type {
+  border-top: 1px solid var(--border);
+}
+
 /* No hover highlight on Web Development or Research Activities */
 .page-web .entry,
 #research-activities .entry {
@@ -1587,7 +1591,7 @@ div.todo {
   z-index: 20;
   margin: 0 0 var(--space-5);
   padding: var(--space-2) 0;
-  background: var(--bg);
+  background: var(--hover-background);
   border-bottom: 1px solid var(--border);
 }
 
